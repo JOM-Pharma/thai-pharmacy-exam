@@ -142,6 +142,12 @@ TEMPLATE = r"""<!DOCTYPE html>
   <footer>ที่มา: ตัวอย่างข้อสอบเล่มสีเขียว ชุดที่ 1–5 · เวอร์ชันชุดละ __ROUND__ ข้อ</footer>
 </div>
 
+<a href="https://jom-pharma.github.io/" id="home-pill"
+   style="position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;
+          padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid #cbd5e1;
+          box-shadow:0 4px 14px rgba(15,23,42,.12);color:#1d4ed8;font:600 14px/1 'Sarabun','Noto Sans Thai',system-ui,sans-serif;
+          text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">← กลับหน้าแรก</a>
+
 <script>
 const ALL = __DATA__;
 const ROUND_DEFAULT = __ROUND__;
