@@ -232,9 +232,11 @@ function renderQuestion() {
   if (!session || session.idx >= session.keys.length) { endRound(); return; }
   const q = byKey(session.keys[session.idx]);
   $('quiz-card').classList.remove('hidden');
-  const verified = q.verified
-    ? '<span class="pill">ตรงกับเฉลยในหนังสือ</span>'
-    : '<span class="pill warn">เฉลยเดิม (ยังไม่ยืนยัน)</span>';
+  const verified = q.audit
+    ? '<span class="pill warn">แก้จากโน้ต (ไม่ตรงเล่ม)</span>'
+    : (q.verified
+        ? '<span class="pill">ตรงกับเฉลยในหนังสือ</span>'
+        : '<span class="pill warn">เฉลยเดิม (ยังไม่ยืนยัน)</span>');
   $('q-meta').innerHTML = `<span class="pill">ชุดที่ ${q.source} · ข้อ ${q.id}</span>
       <span>${q.chapterName || ''}</span>${verified}
       <span>· ${session.mode === 'review' ? 'ทบทวน' : 'ข้อ ' + (session.idx + 1) + '/' + session.keys.length}</span>`;

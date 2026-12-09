@@ -92,7 +92,9 @@ def main():
     changed = 0
     for q in data:
         letters = keys.get(q["source"], {}).get(q["id"]) or KEY_OVERRIDES.get((q["source"], q["id"]))
-        if letters:
+        if letters and not q.get("audit"):
+            # a notes-audit correction (q["audit"]) outranks the printed key: the
+            # book does misprint answers, and the audit carries the evidence.
             valid = [L for L in letters if any(o.strip().startswith(L) for o in q["options"])]
             if valid and sorted(valid) != sorted(q["answer"]):
                 q["answer"] = valid
