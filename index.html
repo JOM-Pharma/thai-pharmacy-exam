@@ -166,6 +166,17 @@ function initSelects() {
     chs.map(c => `<option value="${c}">${chName[c]}</option>`).join('');
   $('size-select').innerHTML = SIZES.map(n =>
     `<option value="${n}"${n === ROUND_DEFAULT ? ' selected' : ''}>${n ? 'ชุดละ ' + n + ' ข้อ' : 'ทั้งคลังที่เหลือ'}</option>`).join('');
+  applyUrlParams();
+}
+
+// deep links: ?ch=5&src=2&size=20&start=1  (used by the chapter pages)
+function applyUrlParams() {
+  const p = new URLSearchParams(location.search);
+  const set = (id, val) => { if (val !== null && document.getElementById(id)) document.getElementById(id).value = val; };
+  set('src-select', p.get('src'));
+  set('ch-select', p.get('ch'));
+  set('size-select', p.get('size'));
+  if (p.get('start') === '1') startRound();
 }
 
 function scopeKey() {
